@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this repository for the derived calculation data and engineering checklist, and cite the original supplier datasheet for material properties."
+title: "Mailake Open Engineering Resources: POM-C Dimensional Planning"
+authors:
+  - name: "Kunshan Mailake Intelligent Equipment Co., Ltd."
+type: dataset
+version: "0.1.0"
+repository-code: "https://github.com/mlake668/mailake-open-engineering"
+url: "https://github.com/mlake668/mailake-open-engineering"
+abstract: "Calculated thermal expansion scenarios for a named POM-C stock-shape grade, with scope limitations and a CNC machining design and inspection checklist."
+keywords:
+  - CNC machining
+  - POM-C
+  - acetal
+  - thermal expansion
+  - dimensional inspection
+  - design for manufacturability
