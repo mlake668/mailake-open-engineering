@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POM CNC Thermal Expansion Calculator | Mailake Open Engineering</title>
+<meta name="description" content="Estimate the free linear thermal dimensional change of POM-C components using a documented material coefficient or a grade-specific input. Compare the result with a thermal dimensional budget.">
+<style>
+:root{color-scheme:light;--ink:#172c3e;--muted:#526579;--line:#dce4e9;--accent:#12665e;--bg:#f3f6f7;--white:#fff;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:1024px;margin:auto;padding:36px 24px 48px}header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:24px}.brand{font-size:13px;font-weight:700;letter-spacing:.035em;color:var(--accent)}h1{font-size:clamp(25px,4vw,36px);line-height:1.15;letter-spacing:-.035em;margin:10px 0 12px}h2{font-size:19px;margin:0 0 12px;letter-spacing:-.015em}p{margin:8px 0;color:var(--muted)}.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}label{display:block;font-size:13px;font-weight:650;margin:0 0 6px}input,select,button{font:inherit}input,select{display:block;width:100%;min-width:0;padding:10px 11px;color:var(--ink);background:#fff;border:1px solid #b9c7d1;border-radius:7px}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #82c9c1;outline-offset:2px}input:disabled{background:#f1f4f6;color:#536776}small{display:block;color:var(--muted);font-size:12px;margin-top:5px}button{width:100%;border:0;border-radius:7px;background:var(--accent);color:white;font-weight:650;padding:11px;cursor:pointer;margin-top:16px}.metric{border-top:1px solid var(--line);padding:15px 0}.metric:first-of-type{border-top:0;padding-top:4px}.metric-label{font-size:13px;color:var(--muted)}.value{font-size:29px;line-height:1.2;letter-spacing:-.035em;font-variant-numeric:tabular-nums;font-weight:650;overflow-wrap:anywhere}.secondary{font-size:13px;color:var(--muted);margin:3px 0}.status{padding:12px;border-radius:8px;background:#e9f3f1;color:#16574e;font-size:14px;margin-top:9px}.status.warn{background:#fff0db;color:#75440b}.error{color:#a52e25;font-size:14px;margin:8px 0 0}.method{margin-top:18px}.method h3{font-size:15px;margin:16px 0 5px}.method ul{color:var(--muted);padding-left:20px;margin:8px 0}.formula{background:#eff4f5;border-radius:7px;padding:12px;font:600 18px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}a{color:var(--accent);overflow-wrap:anywhere}footer{font-size:12px;margin-top:20px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:680px){main{padding:24px 14px}.layout{grid-template-columns:1fr}.panel{padding:17px}}@media(max-width:360px){.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">Mailake Open Engineering</div><h1>POM CNC Thermal Expansion Calculator</h1><p>Estimate how a temperature change affects the free linear dimension of a POM component before inspection or assembly.</p></header>
+<div class="layout">
+<section class="panel" aria-labelledby="inputs-title"><h2 id="inputs-title">Calculation inputs</h2>
+<form id="form" novalidate>
+<div class="fields">
+<div class="full"><label for="material">Material coefficient</label><select id="material"><option value="preset">TECAFORM AH natural · unfilled POM-C</option><option value="custom">Custom grade-specific coefficient</option></select><small id="preset-help">Longitudinal CLTE: 130 µm/(m·K); 23–60 °C.</small></div>
+<div class="full" id="custom-fields" hidden><div class="fields"><div class="full"><label for="alpha">Linear expansion coefficient [µm/(m·K)]</label><input id="alpha" type="number" step="any" min="0" placeholder="Enter supplier value" disabled><small>Use the relevant grade, direction and temperature interval from your material supplier.</small></div><div><label for="low">Valid from [°C]</label><input id="low" type="number" step="any" placeholder="e.g. 23" disabled></div><div><label for="high">Valid to [°C]</label><input id="high" type="number" step="any" placeholder="e.g. 60" disabled></div></div></div>
+<div><label for="length">Initial dimension</label><input id="length" type="number" min="0" step="any" value="100"></div>
+<div><label for="unit">Length unit</label><select id="unit"><option value="mm">mm</option><option value="in">in</option></select></div>
+<div><label for="initial">Initial temperature [°C]</label><input id="initial" type="number" step="any" value="23"></div>
+<div><label for="final">Final temperature [°C]</label><input id="final" type="number" step="any" value="33"></div>
+<div class="full"><label for="budget" id="budget-label">Allowable absolute thermal shift [mm] (optional)</label><input id="budget" type="number" min="0" step="any" value="0.05"><small>A thermal-only dimensional budget, not the full drawing tolerance.</small></div>
+</div>
+<button type="submit">Calculate dimensional change</button><p class="error" id="error" role="alert" hidden></p>
+</form></section>
+<section class="panel" aria-labelledby="result-title"><h2 id="result-title">Estimated dimensional change</h2>
+<div id="result" aria-live="polite">
+<div class="metric"><div class="metric-label">Signed linear change</div><div class="value" id="delta">+0.130 mm</div><div class="secondary" id="microns">+130 µm</div></div>
+<div class="metric"><div class="metric-label">Estimated final dimension</div><div class="value" id="end-length">100.130 mm</div></div>
+<div class="metric"><div class="metric-label">Temperature change</div><div class="value" id="dt">+10 °C</div></div>
+<div class="metric" id="budget-result"><div class="metric-label">Thermal budget used</div><div class="value" id="ratio">260%</div><div class="status warn" id="status">Thermal shift exceeds the entered budget.</div></div>
+</div><p id="empty" hidden>Enter valid inputs and calculate again.</p>
+</section>
+</div>
+<section class="panel method"><h2>Method and interpretation</h2>
+<div class="formula" aria-label="Delta L equals L zero times alpha times delta T">ΔL = L₀ × α × ΔT</div>
+<p>Here α is the linear coefficient in K⁻¹, ΔT is the signed temperature difference in kelvins (numerically equal to the difference in °C), and L₀ is the dimension at the initial temperature. A coefficient in µm/(m·K) is multiplied by 10⁻⁶ before use. The estimated final dimension is L₀ + ΔL.</p>
+<h3>Worked example</h3><p>A 100 mm dimension at 23 °C, heated to 33 °C, with α = 130 µm/(m·K), is estimated to increase by 0.130 mm. A thermal budget of 0.050 mm would be exceeded by 0.080 mm (260% of the budget).</p>
+<h3>Material data</h3><p>Ensinger, <a href="https://www.ensingerplastics.com/en/shapes/acetal-tecaform-ah-natural" target="_blank" rel="noopener noreferrer">TECAFORM AH natural (unfilled POM-C)</a>, thermal properties: longitudinal CLTE 13 × 10⁻⁵ K⁻¹ over 23–60 °C (DIN EN ISO 11359-1;2; source checked 22 December 2026). This is a supplier-reported material value, not a Mailake measurement. The preset is not valid for all POM grades or directions.</p>
+<h3>Limitations</h3><ul><li>The model assumes uniform temperature, unconstrained expansion and a constant interval-average coefficient. Sub-interval results are estimates; extrapolation outside the declared interval is not calculated.</li><li>It does not model moisture, machining-induced residual stress, geometric constraints, creep, temperature gradients, measuring instrument expansion or actual manufacturing capability.</li><li>For fits or inspection acceptance, confirm the material, direction, reference temperature, conditioning and measurement protocol. The result is not a pass/fail decision for a finished part or a certified correction.</li></ul>
+</section>
+<footer>Prepared by Kunshan Mailake Intelligent Equipment Co., Ltd. · <a href="https://www.made-in-miracle.com/" target="_blank" rel="noopener noreferrer">Mailake</a> · Calculation tool, v0.1.0. All results are theoretical estimates. No customer or production data is used.</footer>
+</main>
+<script>
+// Pure implementation; kept in one file for offline use.
+function calculateThermal({length,start,end,alpha,low,high,budget=null}) {
+  if (![length,start,end,alpha,low,high].every(Number.isFinite)) throw new Error("Enter a valid number in every required field.");
+  if (length<=0 || alpha<=0) throw new Error("Initial dimension and expansion coefficient must be positive.");
+  if (low>=high || low < -273.15 || high < -273.15) throw new Error("Enter an ordered, physically valid coefficient temperature interval.");
+  if (start<low || start>high || end<low || end>high) throw new Error("Both temperatures must fall inside the declared coefficient interval. No extrapolation is calculated.");
+  if (budget!==null && (!Number.isFinite(budget) || budget<=0)) throw new Error("The optional thermal budget must be positive.");
+  const dt=end-start, delta=length*alpha*1e-6*dt, finalLength=length+delta;
+  const ratio=budget===null?null:Math.abs(delta)/budget*100;
+  if(![dt,delta,finalLength].every(Number.isFinite) || finalLength<=0 || (ratio!==null&&!Number.isFinite(ratio))) throw new Error("Inputs produce a nonphysical or unrepresentable result.");
+  return {dt,delta,finalLength,ratio,overBudget:budget===null?null:Math.abs(delta)>budget && Math.abs(delta)-budget>Number.EPSILON*Math.max(Math.abs(delta),budget)*8};
+}
+if (typeof document!=="undefined") {
+  const $=id=>document.getElementById(id);
+  const val=id=>$(id).value.trim()===""?NaN:Number($(id).value);
+  let previousUnit=$("unit").value;
+  const display=(v,places=3,sign=false)=>{
+    if(v===0)return "0";
+    const abs=Math.abs(v);
+    const t=(abs>=1e9 || abs<10**(-places))?abs.toExponential(3):abs.toLocaleString("en-US",{minimumFractionDigits:places,maximumFractionDigits:places});
+    return (v<0?"−":sign?"+":"")+t;
+  };
+  function update() {
+    try {
+      const custom=$("material").value==="custom",unit=$("unit").value;
+      const result=calculateThermal({length:val("length"),start:val("initial"),end:val("final"),alpha:custom?val("alpha"):130,low:custom?val("low"):23,high:custom?val("high"):60,budget:$("budget").value.trim()===""?null:val("budget")});
+      $("error").hidden=true;$("empty").hidden=true;$("result").hidden=false;
+      const p=unit==="in"?5:3;
+      $("delta").textContent=display(result.delta,p,true)+" "+unit;
+      $("microns").textContent=display(result.delta*(unit==="in"?25400:1000),1,true)+" µm";
+      $("end-length").textContent=display(result.finalLength,p)+" "+unit;
+      $("dt").textContent=display(result.dt,2,true)+" °C";
+      $("budget-result").hidden=result.ratio===null;
+      if(result.ratio!==null){
+        $("ratio").textContent=display(result.ratio,1)+"%";
+        $("status").textContent=result.overBudget?"Thermal shift exceeds the entered budget.":"Thermal shift is within the entered budget; other dimensional effects are not assessed.";
+        $("status").className="status"+(result.overBudget?" warn":"");
+      }
+    } catch(err) {
+      $("error").textContent=err.message;$("error").hidden=false;$("result").hidden=true;$("empty").hidden=false;
+    }
+  }
+  $("material").addEventListener("change",()=>{
+    const custom=$("material").value==="custom";
+    $("custom-fields").hidden=!custom;$("preset-help").hidden=custom;
+    for(const id of ["alpha","low","high"]) $(id).disabled=!custom;
+    update();
+  });
+  $("unit").addEventListener("change",()=>{
+    const unit=$("unit").value, factor=unit==="in"?1/25.4:25.4;
+    if(unit!==previousUnit) for(const id of ["length","budget"]){const n=val(id);if(Number.isFinite(n))$(id).value=String(Number((n*factor).toPrecision(14)));}
+    previousUnit=unit;$("budget-label").textContent="Allowable absolute thermal shift ["+unit+"] (optional)";update();
+  });
+  $("form").addEventListener("submit",event=>{event.preventDefault();update()});
+  $("form").addEventListener("input",event=>{if(event.target.tagName==="INPUT")update()});
+  update();
+}
+</script>
+</body>
+</html>
