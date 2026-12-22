@@ -52,7 +52,7 @@ The CSV contains these scenarios and additional calculations up to the upper end
 
 ### Sources
 
-1. Ensinger, [TECAFORM AH natural — stock shapes technical data sheet, English, March 2026](https://www.ensinger-online.com/modules/public/sheet/createsheet.php?FILENAME=HZ_TECAFORM_AH_natural_GB_DE_202603.pdf&FL=7&SID=1344&ZOOM=1.2), thermal properties, longitudinal CLTE for 23–60°C. Refer to the named revision rather than assuming a coefficient applies to all acetal grades or stock forms.
+1. Ensinger, [TECAFORM AH natural — stock shapes technical data sheet, English, 19 July 2023, Version AF](https://www.ensinger-online.com/modules/public/sheet/createsheet.php?FILENAME=HZ_TECAFORM_AH_natural_GB_DE_202603.pdf&FL=7&SID=1344&ZOOM=1.2), thermal properties, longitudinal CLTE for 23–60°C. Refer to the named revision rather than assuming a coefficient applies to all acetal grades or stock forms.
 2. Ensinger, [Engineering Plastics Manual](https://www.ensingerplastics.com/en-us/-/media/ensinger/files/document-teaser-files/brochures/shapes/engineering-plastics-manual-english.ashx#page=76), processing plastics and dimensional stability.
 
 ### About the maintainer
