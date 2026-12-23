@@ -6,6 +6,14 @@ A technical resource for design engineers, manufacturing engineers, quality team
 
 A typical application is a machined locating block, inspection fixture component or mounting base with a long, tolerance-sensitive hole spacing. The thermal contribution should be considered separately from machining variation, geometric distortion and measurement uncertainty.
 
+### Interactive thermal expansion calculator
+
+[Launch the POM CNC Thermal Expansion Calculator](https://mlake668.github.io/mailake-open-engineering/pom-thermal-expansion-calculator.html)
+
+Estimate free linear thermal expansion or contraction using material-specific coefficients, temperature changes and dimensional budgets. The calculator supports metric and imperial units and custom grade-specific coefficients.
+
+All results are theoretical estimates, not physical measurements or part acceptance decisions.
+
 ### Worked example: hole spacing on a POM-C fixture base
 
 Consider an unconstrained 200 mm nominal distance along the longitudinal direction of TECAFORM AH natural (unfilled POM-C). The supplier's technical data sheet lists a linear thermal expansion coefficient of 130 µm/(m·K) over 23–60°C.
