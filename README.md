@@ -1,5 +1,15 @@
 # Mailake Open Engineering Resources
 
+## FR4/G10 machined plate geometry checker
+
+[Launch the FR4/G10 Machined Plate DFM Checker](https://mlake668.github.io/mailake-open-engineering/fr4-g10-plate-dfm-checker.html)
+
+A browser-based geometry screening tool for flat insulating plates with circular through-holes and single-sided counterbores. It calculates nominal and worst-case remaining axial thickness, radial seating width, edge ligament and hole-to-hole ligament from supplied dimensions and symmetric deviations. It supports metric and imperial units, optional project-specific minimums and a copyable RFQ review summary.
+
+The results are theoretical geometry estimates, not measured production data or evidence of machinability, mechanical strength, electrical insulation, flammability rating or part acceptance. No universal material-specific acceptance limits are assumed. See the calculator for formulas, assumptions, limitations and technical background references.
+
+Source: [fr4-g10-plate-dfm-checker.html](fr4-g10-plate-dfm-checker.html) (v0.1.0).
+
 ## POM-C dimensional planning for CNC-machined parts
 
 A technical resource for design engineers, manufacturing engineers, quality teams and buyers preparing drawings or RFQs for custom-machined acetal components. The first release focuses on a practical question: **how much of a dimensional tolerance can be consumed by temperature change alone?**
